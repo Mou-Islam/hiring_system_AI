@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiring Processing using AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico"> 
+</head>
+<body>
+    <div id="app-wrapper">
+
+        <!-- ===== PAGE 1: HOME ===== -->
+        <div id="home-page" class="page-view active">
+            <div class="home-container">
+                <header>
+                    <h1>Hiring Processing using AI</h1>
+                    <p>Analyze and rank CVs against a job position using your local AI model.</p>
+                </header>
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label for="api-key">Your Local API Key</label>
+                        <input type="text" id="api-key" placeholder="Enter your sk-ollama... key" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="model-name">Model Name</label>
+                        <input type="text" id="model-name" placeholder="e.g., llama3:8b" required>
+                    </div>
+                </div>
+                <div class="go-btn-container">
+                    <button id="go-btn">Go →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 2: MENU ===== -->
+        <div id="menu-page" class="page-view">
+            <div class="content-box">
+                <button id="back-to-home-btn" class="back-btn">← Start Over</button>
+                <h2 id="menu-title">Workflow Menu</h2>
+                <div class="menu-grid">
+                    <button id="show-jd-workflow-btn" class="menu-btn">Job Description</button>
+                    <button id="show-cv-workflow-btn" class="menu-btn">CV Sorting</button>
+                    <button id="show-iq-workflow-btn" class="menu-btn">Interview Questions</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== JOB DESCRIPTION PAGE ===== -->
+        <div id="jd-page" class="page-view">
+            <div class="content-box">
+                <button class="back-to-menu-btn back-btn">← Back to Menu</button>
+                <h2>Job Description Generator</h2>
+                <form id="jd-form">
+                    <div class="form-group">
+                        <label for="job-position-jd">Job Position <span class="required-star">*</span></label>
+                        <input type="text" id="job-position-jd" placeholder="e.g., Unity Game Developer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="additional-requirements-jd">Additional Requirements</label>
+                        <textarea id="additional-requirements-jd" placeholder="e.g., Candidate must be willing to relocate..."></textarea>
+                    </div>
+                    <!-- MODIFIED: Added button classes -->
+                    <div class="form-actions">
+                        <button type="submit" id="generate-jd-btn" class="primary-btn">Generate Description</button>
+                        <button type="button" id="reset-jd-btn" class="secondary-btn">Reset</button>
+                    </div>
+                </form>
+                <div id="jd-content-wrapper" class="hidden">
+                    <h3>Generated Job Description</h3>
+                    <div id="jd-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PAGE 3: CV SORTING ===== -->
+       <div id="cv-sorting-page" class="page-view">
+            <div class="content-box">
+                <div class="content-header">
+                    <button class="back-to-menu-btn back-btn">← Back to Menu</button>
+                    <button id="view-analysis-btn" class="view-report-btn hidden">View Analysis Report →</button>
+                </div>
+                <h2>CV Sorting</h2>
+                <p class="subtitle">Enter job details, upload CVs, and analyze them.</p>
+                <form id="cv-analysis-form">
+                    <div class="form-group">
+                        <label for="job-position-cv">Job Position <span class="required-star">*</span></label>
+                        <input type="text" id="job-position-cv" placeholder="e.g., Senior Backend Engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="additional-requirements-cv">Additional Requirements</label>
+                        <textarea id="additional-requirements-cv" placeholder="e.g., Must have experience with AWS and Kubernetes..."></textarea>
+                    </div>
+                    <div class="form-group file-upload-group">
+                        <label for="cv-file-input">Upload CVs</label>
+                        <input type="file" id="cv-file-input" accept=".pdf,.docx" multiple hidden>
+                        <button type="button" id="add-cv-btn">Add CV(s)</button>
+                        <div id="file-list-container"></div>
+                    </div>
+                    <!-- MODIFIED: Added button classes -->
+                    <div class="form-actions">
+                        <button type="submit" id="analyze-cvs-btn" class="primary-btn">Analyze All CVs</button>
+                        <button type="button" id="reset-cv-btn" class="secondary-btn">Reset</button>
+                    </div>
+                </form>
+                <div id="cv-loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing CVs... This may take a moment.</p>
+                </div>
+                <div id="cv-error" class="hidden"></div>
+            </div>
+        </div>
+        
+        <!-- ===== INTERVIEW QUESTIONS PAGE ===== -->
+        <div id="interview-page" class="page-view">
+            <div class="content-box">
+                <button class="back-to-menu-btn back-btn">← Back to Menu</button>
+                <h2>Interview Question Generator</h2>
+                 <form id="iq-form">
+                    <div class="form-group">
+                        <label for="job-position-iq">Job Position <span class="required-star">*</span></label>
+                        <input type="text" id="job-position-iq" placeholder="e.g., DevOps Engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="additional-requirements-iq">Additional Requirements / Topics to Cover</label>
+                        <textarea id="additional-requirements-iq" placeholder="e.g., Focus on CI/CD pipelines and container orchestration..."></textarea>
+                    </div>
+                    <!-- MODIFIED: Added button classes -->
+                    <div class="form-actions">
+                        <button type="submit" id="generate-iq-btn" class="primary-btn">Generate Questions</button>
+                        <button type="button" id="reset-iq-btn" class="secondary-btn">Reset</button>
+                    </div>
+                </form>
+                <div id="interview-content-wrapper" class="hidden">
+                    <h3 id="interview-title">Generated Interview Questions</h3>
+                    <div id="interview-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== RESULTS PAGE ===== -->
+        <div id="results-page" class="page-view">
+            <div class="content-box">
+                <button class="back-to-menu-btn back-btn">← Back to Menu</button>
+                <h2>Analysis Results (Ranked Out of 10)</h2>
+                <div id="ranked-cards-grid"></div>
+            </div>
+        </div>
+        
+        <!-- ===== DETAILED REPORT PAGE ===== -->
+        <div id="report-page" class="page-view">
+            <div class="content-box">
+                <button id="back-to-results-btn" class="back-btn">← Back to Results</button>
+                <h2 id="report-title">Analysis Report</h2>
+                <div class="report-header">
+                    <div class="report-score-circle" id="report-score-circle">
+                        <span id="report-score-value">0.0</span>
+                    </div>
+                    <h3>Overall Match Score</h3>
+                </div>
+                <div class="analysis-details">
+                    <h3><span class="icon">📄</span> Profile Summary</h3>
+                    <p id="report-profile-summary"></p>
+                    <h3><span class="icon">🔧</span> Matching Skills</h3>
+                    <ul id="report-matching-skills"></ul>
+                    <h3><span class="icon">📈</span> Experience Relevance</h3>
+                    <p id="report-experience-relevance"></p>
+                    <h3><span class="icon">⚠️</span> Weaknesses / Irrelevance</h3>
+                    <p id="report-weaknesses" class="weakness-text"></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
